@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Notes — Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <div class="container">
+    <header>
+      <div>
+        <h1>Admin Dashboard</h1>
+        <div id="user-badge" class="muted"></div>
+      </div>
+      <nav>
+        <a href="notes.html">Notes</a>
+        <a id="nav-admin-link" href="admin.html" class="hidden">Admin</a>
+        <button id="logout-btn" type="button" class="secondary">Logout</button>
+      </nav>
+    </header>
+
+    <div id="admin-message" class="msg hidden"></div>
+
+    <div id="admin-content">
+      <section class="card">
+        <h2 id="user-form-title">Create User</h2>
+        <form id="user-form">
+          <input type="hidden" id="user-id" />
+          <div class="grid-2">
+            <label>
+              Name
+              <input type="text" id="user-name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" id="user-email" required />
+            </label>
+            <label id="user-password-wrap">
+              Password (min 6 chars)
+              <input type="password" id="user-password" minlength="6" required />
+            </label>
+            <label>
+              Role
+              <select id="user-role">
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Interests (comma-separated)
+            <input type="text" id="user-interests" placeholder="chess, reading" />
+          </label>
+          <div class="row-actions">
+            <button id="user-submit-btn" type="submit">Create User</button>
+            <button id="user-cancel-btn" type="button" class="secondary hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Users</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Interests</th>
+              <th>ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+        <div class="pagination">
+          <button id="users-prev" type="button" class="secondary">Prev</button>
+          <span id="users-page-info" class="muted"></span>
+          <button id="users-next" type="button" class="secondary">Next</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>All Notes (System-Wide)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Body</th>
+              <th>Owner ID</th>
+              <th>Created</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-notes-tbody"></tbody>
+        </table>
+        <div class="pagination">
+          <button id="admin-notes-prev" type="button" class="secondary">Prev</button>
+          <span id="admin-notes-page-info" class="muted"></span>
+          <button id="admin-notes-next" type="button" class="secondary">Next</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row-actions" style="justify-content: space-between; align-items: center;">
+          <h2 style="margin: 0;">Users Grouped by Interests (Aggregation)</h2>
+          <button id="load-interests-btn" type="button" class="secondary">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Interest</th>
+              <th>Count</th>
+              <th>Users</th>
+            </tr>
+          </thead>
+          <tbody id="interests-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

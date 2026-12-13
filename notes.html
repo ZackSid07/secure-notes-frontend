@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Notes — My Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="notes">
+  <div class="container">
+    <header>
+      <div>
+        <h1>My Notes</h1>
+        <div id="user-badge" class="muted"></div>
+      </div>
+      <nav>
+        <a href="notes.html">Notes</a>
+        <a id="nav-admin-link" href="admin.html" class="hidden">Admin</a>
+        <button id="logout-btn" type="button" class="secondary">Logout</button>
+      </nav>
+    </header>
+
+    <div id="notes-message" class="msg hidden"></div>
+
+    <section class="card">
+      <h2 id="note-form-title">Create Note</h2>
+      <form id="note-form">
+        <input type="hidden" id="note-id" />
+        <label>
+          Title
+          <input type="text" id="note-title" required />
+        </label>
+        <label>
+          Body
+          <textarea id="note-body" rows="3" required></textarea>
+        </label>
+        <div class="row-actions">
+          <button id="note-submit-btn" type="submit">Save Note</button>
+          <button id="note-cancel-btn" type="button" class="secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Notes List</h2>
+      <div id="notes-list"></div>
+      <div class="pagination">
+        <button id="notes-prev" type="button" class="secondary">Prev</button>
+        <span id="notes-page-info" class="muted"></span>
+        <button id="notes-next" type="button" class="secondary">Next</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Public Posts ($lookup Demo)</h2>
+      <form id="post-form">
+        <label>
+          Write a Public Post
+          <textarea id="post-text" rows="2" required></textarea>
+        </label>
+        <button type="submit">Publish Post</button>
+      </form>
+      <hr />
+      <form id="posts-lookup-form" class="row-actions">
+        <label style="flex: 1; margin-bottom: 0;">
+          View Posts by User ID
+          <input type="text" id="lookup-user-id" required />
+        </label>
+        <button type="submit" style="align-self: flex-end;">Load Posts</button>
+      </form>
+      <div id="posts-result" style="margin-top: 12px;"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Notes — Login / Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="auth">
+  <div class="container">
+    <header>
+      <h1>Secure Notes App</h1>
+    </header>
+
+    <div id="auth-message" class="msg hidden"></div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Login</h2>
+        <form id="login-form">
+          <label>
+            Email
+            <input type="email" id="login-email" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="login-password" required />
+          </label>
+          <button type="submit">Log In</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Register</h2>
+        <form id="register-form">
+          <label>
+            Name
+            <input type="text" id="reg-name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="reg-email" required />
+          </label>
+          <label>
+            Password (min 6 chars)
+            <input type="password" id="reg-password" minlength="6" required />
+          </label>
+          <label>
+            Interests (comma-separated)
+            <input type="text" id="reg-interests" placeholder="chess, reading" />
+          </label>
+          <button type="submit">Register</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
