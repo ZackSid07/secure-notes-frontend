@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = "https://secure-notes-backend-3r7r.onrender.com/api";
 
 function getToken() {
   return sessionStorage.getItem('token');
@@ -312,13 +312,13 @@ function initNotesPage() {
       const postsHtml =
         u.posts && u.posts.length > 0
           ? `<ul>${u.posts
-              .map(
-                (p) =>
-                  `<li><strong>${escapeHtml(p.text)}</strong> <span class="muted">(${new Date(
-                    p.createdAt
-                  ).toLocaleString()})</span></li>`
-              )
-              .join('')}</ul>`
+            .map(
+              (p) =>
+                `<li><strong>${escapeHtml(p.text)}</strong> <span class="muted">(${new Date(
+                  p.createdAt
+                ).toLocaleString()})</span></li>`
+            )
+            .join('')}</ul>`
           : '<p class="muted">No posts yet.</p>';
       postsResultEl.innerHTML = `<p><strong>${escapeHtml(u.name)}</strong> (${escapeHtml(
         u.email
